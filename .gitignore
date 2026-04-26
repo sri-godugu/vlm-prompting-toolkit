@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Data
+data/
+!data/.gitkeep
+
+# Outputs
+outputs/
+!outputs/.gitkeep
+
+# Results (keep JSONs/CSVs, skip plots)
+results/plots/
+results/**/*.png
+!results/benchmark_summary.json
+!results/strategy_comparison.csv
+!results/per_task_metrics.json
+
+# API keys — never commit
+.env
+*.env
+secrets.yaml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+logs/

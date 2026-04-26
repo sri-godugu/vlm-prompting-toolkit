@@ -1,0 +1,48 @@
+# Benchmark configuration
+benchmark:
+  n_samples: 200
+  seed: 42
+  save_predictions: true
+  save_plots: true
+  out_dir: results/benchmark
+
+models:
+  default: gpt-4o
+  available:
+    - gpt-4o
+    - claude-sonnet-4-6
+    - llava-1.5-7b
+    - blip2-opt-2.7b
+
+strategies:
+  - zero_shot
+  - few_shot
+  - chain_of_thought
+  - structured_json
+  - self_consistency
+  - role_based
+  - prompt_ensemble
+
+tasks:
+  - vqa
+  - captioning
+  - scene
+  - objects
+  - comparison
+
+datasets:
+  vqa_v2:
+    root: /data/vqa_v2
+    split: val
+  gqa:
+    root: /data/gqa
+    split: val
+  vizwiz:
+    root: /data/vizwiz
+    split: val
+  coco:
+    root: /data/coco
+    split: val2017
+  mmbench:
+    root: /data/mmbench
+    split: dev

@@ -1,0 +1,19 @@
+numpy>=1.24.0
+opencv-python>=4.8.0
+matplotlib>=3.7.0
+pyyaml>=6.0
+pytest>=7.4.0
+
+# API backends (install as needed)
+openai>=1.30.0
+anthropic>=0.30.0
+
+# Local model backends (install as needed)
+# torch>=2.0.0
+# torchvision>=0.15.0
+# transformers>=4.40.0
+# accelerate>=0.29.0
+# pillow>=10.0.0
+
+# Optional: NLTK for richer BLEU/METEOR
+# nltk>=3.8.0

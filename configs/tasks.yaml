@@ -1,0 +1,43 @@
+# Task configuration
+tasks:
+  captioning:
+    detail_level: detailed        # brief | detailed | comprehensive
+    metrics: [bleu4, bleu1, meteor, rouge_l]
+
+  vqa:
+    metrics: [vqa_accuracy, exact_match]
+    normalize_answers: true
+
+  gqa:
+    metrics: [vqa_accuracy, exact_match]
+    answer_format: single_word
+
+  vizwiz:
+    metrics: [vqa_accuracy, exact_match]
+    handle_unanswerable: true
+
+  scene_classification:
+    mode: indoor_outdoor          # indoor_outdoor | fine_grained
+    metrics: [accuracy]
+
+  object_reasoning:
+    metrics: [object_recall, object_precision, object_f1]
+
+  comparison:
+    metrics: [accuracy]
+    choices: [A, B]
+
+few_shot_examples:
+  vqa:
+    - question: "How many people are in the image?"
+      answer: "3"
+    - question: "What color is the sky?"
+      answer: "blue"
+    - question: "Is it daytime or nighttime?"
+      answer: "daytime"
+
+  captioning:
+    - question: "Describe this image."
+      answer: "A golden retriever is playing fetch on a green lawn."
+    - question: "Describe this image."
+      answer: "Two people are sitting at a cafe table, drinking coffee."

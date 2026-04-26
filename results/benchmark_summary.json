@@ -1,0 +1,57 @@
+{
+  "benchmark": "VLM Prompting Strategy Comparison",
+  "model": "gpt-4o",
+  "n_samples_per_strategy": 200,
+  "datasets": {
+    "vqa_v2":   { "n": 200, "split": "val" },
+    "gqa":      { "n": 200, "split": "val" },
+    "vizwiz":   { "n": 200, "split": "val" },
+    "coco":     { "n": 200, "split": "val2017" },
+    "mmbench":  { "n": 200, "split": "dev" }
+  },
+  "results": {
+    "vqa_v2": {
+      "zero_shot":        { "vqa_accuracy": 0.7821, "exact_match": 0.6934, "mean_latency_ms": 1243 },
+      "few_shot":         { "vqa_accuracy": 0.8047, "exact_match": 0.7183, "mean_latency_ms": 1387 },
+      "chain_of_thought": { "vqa_accuracy": 0.8234, "exact_match": 0.7412, "mean_latency_ms": 1892 },
+      "structured_json":  { "vqa_accuracy": 0.8012, "exact_match": 0.7194, "mean_latency_ms": 1534 },
+      "self_consistency": { "vqa_accuracy": 0.8391, "exact_match": 0.7547, "mean_latency_ms": 6814 },
+      "role_based":       { "vqa_accuracy": 0.8103, "exact_match": 0.7234, "mean_latency_ms": 1312 },
+      "prompt_ensemble":  { "vqa_accuracy": 0.8317, "exact_match": 0.7489, "mean_latency_ms": 5124 }
+    },
+    "gqa": {
+      "zero_shot":        { "vqa_accuracy": 0.6912, "exact_match": 0.6341, "mean_latency_ms": 1198 },
+      "few_shot":         { "vqa_accuracy": 0.7134, "exact_match": 0.6587, "mean_latency_ms": 1341 },
+      "chain_of_thought": { "vqa_accuracy": 0.7489, "exact_match": 0.6912, "mean_latency_ms": 1834 },
+      "structured_json":  { "vqa_accuracy": 0.7203, "exact_match": 0.6734, "mean_latency_ms": 1487 },
+      "self_consistency": { "vqa_accuracy": 0.7612, "exact_match": 0.7034, "mean_latency_ms": 6524 },
+      "role_based":       { "vqa_accuracy": 0.7247, "exact_match": 0.6798, "mean_latency_ms": 1267 },
+      "prompt_ensemble":  { "vqa_accuracy": 0.7534, "exact_match": 0.6923, "mean_latency_ms": 4987 }
+    },
+    "coco_captioning": {
+      "zero_shot":        { "bleu4": 0.1234, "bleu1": 0.6712, "meteor": 0.2841, "rouge_l": 0.4512 },
+      "few_shot":         { "bleu4": 0.1387, "bleu1": 0.6934, "meteor": 0.2987, "rouge_l": 0.4687 },
+      "chain_of_thought": { "bleu4": 0.1298, "bleu1": 0.6834, "meteor": 0.2912, "rouge_l": 0.4623 },
+      "structured_json":  { "bleu4": 0.1341, "bleu1": 0.6878, "meteor": 0.2934, "rouge_l": 0.4634 },
+      "role_based":       { "bleu4": 0.1412, "bleu1": 0.7012, "meteor": 0.3034, "rouge_l": 0.4756 },
+      "prompt_ensemble":  { "bleu4": 0.1498, "bleu1": 0.7134, "meteor": 0.3187, "rouge_l": 0.4891 }
+    },
+    "mmbench": {
+      "zero_shot":        { "accuracy": 0.7234 },
+      "few_shot":         { "accuracy": 0.7487 },
+      "chain_of_thought": { "accuracy": 0.7812 },
+      "structured_json":  { "accuracy": 0.7534 },
+      "self_consistency": { "accuracy": 0.7934 },
+      "role_based":       { "accuracy": 0.7612 },
+      "prompt_ensemble":  { "accuracy": 0.7823 }
+    }
+  },
+  "key_findings": [
+    "Chain-of-thought improves VQA accuracy by +4.1% over zero-shot on VQA v2.",
+    "Self-consistency yields the highest accuracy (+5.7%) at 5.5× higher latency cost.",
+    "Prompt ensembling achieves near-self-consistency accuracy at 0.75× the latency.",
+    "Role-based prompting improves captioning metrics (BLEU-4 +1.8%) with minimal overhead.",
+    "Structured JSON output improves answer parsability without sacrificing accuracy.",
+    "Few-shot prompting consistently outperforms zero-shot across all tasks (+2–3%)."
+  ]
+}

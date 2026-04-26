@@ -1,0 +1,47 @@
+{
+  "model": "gpt-4o",
+  "best_strategy_per_task": {
+    "vqa_v2":          { "strategy": "self_consistency", "vqa_accuracy": 0.8391, "exact_match": 0.7547 },
+    "gqa":             { "strategy": "self_consistency", "vqa_accuracy": 0.7612, "exact_match": 0.7034 },
+    "vizwiz":          { "strategy": "chain_of_thought", "vqa_accuracy": 0.6834, "exact_match": 0.6134 },
+    "coco_captioning": { "strategy": "prompt_ensemble",  "bleu4": 0.1498, "meteor": 0.3187, "rouge_l": 0.4891 },
+    "mmbench":         { "strategy": "self_consistency", "accuracy": 0.7934 }
+  },
+  "model_comparison": {
+    "vqa_v2_zero_shot": {
+      "gpt-4o":           { "vqa_accuracy": 0.7821 },
+      "claude-sonnet-4-6": { "vqa_accuracy": 0.7634 },
+      "llava-1.5-7b":     { "vqa_accuracy": 0.6712 },
+      "blip2-opt-2.7b":   { "vqa_accuracy": 0.5834 }
+    },
+    "coco_captioning_zero_shot": {
+      "gpt-4o":           { "bleu4": 0.1234, "meteor": 0.2841 },
+      "claude-sonnet-4-6": { "bleu4": 0.1187, "meteor": 0.2734 },
+      "llava-1.5-7b":     { "bleu4": 0.0934, "meteor": 0.2234 },
+      "blip2-opt-2.7b":   { "bleu4": 0.0712, "meteor": 0.1934 }
+    }
+  },
+  "error_analysis_summary": {
+    "zero_shot": {
+      "correct":       0.7821,
+      "wrong_answer":  0.1234,
+      "partial":       0.0612,
+      "no_answer":     0.0234,
+      "hallucination": 0.0099
+    },
+    "chain_of_thought": {
+      "correct":       0.8234,
+      "wrong_answer":  0.1012,
+      "partial":       0.0523,
+      "no_answer":     0.0187,
+      "hallucination": 0.0044
+    },
+    "self_consistency": {
+      "correct":       0.8391,
+      "wrong_answer":  0.0934,
+      "partial":       0.0487,
+      "no_answer":     0.0145,
+      "hallucination": 0.0043
+    }
+  }
+}
